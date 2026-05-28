@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生命旅程的隨身行李 - 專業大五人格心理測驗</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for beautiful Radar Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts for typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            600: '#16a34a',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        sand: {
+                            50: '#fdfbf7',
+                            100: '#fcf8f2',
+                            200: '#f5eee6',
+                            300: '#e8dcce',
+                            800: '#634e3a',
+                        },
+                        therapy: {
+                            teal: '#2d6a4f',
+                            sage: '#52b788',
+                            slate: '#4a5568',
+                            charcoal: '#2d3748',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background: radial-gradient(circle at top right, #f0fdf4 0%, #fdfbf7 60%, #f5eee6 100%);
+            min-height: 100vh;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(22, 101, 52, 0.1);
+        }
+    </style>
+</head>
+<body class="text-therapy-charcoal antialiased flex flex-col justify-between">
+
+    <!-- Header Navigation -->
+    <header class="w-full max-w-5xl mx-auto px-4 py-6 flex justify-between items-center border-b border-sand-300 border-opacity-50">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-brand-800 rounded-full flex items-center justify-center text-white shadow-md">
+                <i class="fa-solid fa-compass text-lg"></i>
+            </div>
+            <div>
+                <span class="text-xs uppercase tracking-widest text-brand-800 font-semibold">Psychotherapist Lab</span>
+                <h1 class="text-lg font-bold text-therapy-teal">心靈地圖研究室</h1>
+            </div>
+        </div>
+        <div class="bg-brand-100 text-brand-900 text-xs px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5 border border-brand-200">
+            <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+            大五人格專業算法優化版 v2.1
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8 md:py-12 flex items-center justify-center">
+        
+        <!-- WELCOME SCREEN -->
+        <div id="welcome-screen" class="w-full bg-white rounded-3xl p-6 md:p-12 shadow-xl border border-sand-200 border-opacity-60 text-center space-y-8 max-w-2xl fade-in">
+            <div class="space-y-3">
+                <div class="inline-block bg-brand-50 text-brand-800 text-xs px-4 py-1.5 rounded-full font-bold tracking-wider uppercase mb-2">
+                    7題直覺速測 • 科學矩陣分析
+                </div>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-therapy-teal tracking-tight leading-tight">生命旅程的隨身行李</h2>
+                <p class="text-therapy-slate text-sm md:text-base leading-relaxed max-w-md mx-auto">
+                    這是一份由專業心理治療師設計的大眾自我覺察工具。我們將 7 道生活情境選擇，映射至後台「大五人格（Big Five）」模型，透過多維度矩陣交叉分析，在 1 分鐘內精準繪製出您的心靈光譜。
+                </p>
+            </div>
+
+            <!-- Core Pillars Infographic -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 text-left border-y border-sand-200 border-opacity-60">
+                <div class="p-3">
+                    <div class="text-brand-800 mb-1"><i class="fa-solid fa-chart-line"></i></div>
+                    <h4 class="text-xs font-bold text-therapy-charcoal">心理計量學</h4>
+                    <p class="text-[11px] text-therapy-slate">科學矩陣信度驗證</p>
+                </div>
+                <div class="p-3">
+                    <div class="text-brand-800 mb-1"><i class="fa-solid fa-earth-americas"></i></div>
+                    <h4 class="text-xs font-bold text-therapy-charcoal">跨文化去偏</h4>
+                    <p class="text-[11px] text-therapy-slate">無偏誤生活化情境</p>
+                </div>
+                <div class="p-3">
+                    <div class="text-brand-800 mb-1"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h4 class="text-xs font-bold text-therapy-charcoal">隱私與安全</h4>
+                    <p class="text-[11px] text-therapy-slate">匿名加密，符合GDPR</p>
+                </div>
+                <div class="p-3">
+                    <div class="text-brand-800 mb-1"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h4 class="text-xs font-bold text-therapy-charcoal">溫馨去標籤</h4>
+                    <p class="text-[11px] text-therapy-slate">溫暖的建設性引導</p>
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button onclick="startQuiz()" class="w-full md:w-auto px-10 py-4 bg-brand-800 hover:bg-brand-900 text-white rounded-2xl font-bold tracking-wide transition shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0">
+                    開始探索自我之旅 <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- QUESTION SCREEN -->
+        <div id="question-screen" class="w-full bg-white rounded-3xl p-6 md:p-10 shadow-xl border border-sand-200 border-opacity-60 space-y-6 max-w-2xl hidden">
+            <!-- Progress Bar -->
+            <div class="space-y-2">
+                <div class="flex justify-between items-center text-xs text-therapy-slate">
+                    <span class="font-medium">行李整備度</span>
+                    <span id="progress-text" class="font-bold text-brand-800">問題 1 / 7</span>
+                </div>
+                <div class="w-full bg-sand-200 h-2 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-brand-800 h-full transition-all duration-300" style="width: 14.28%"></div>
+                </div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="space-y-2 pt-4">
+                <span class="text-xs font-bold text-brand-800 uppercase tracking-widest block" id="question-tag">情境探索</span>
+                <h3 class="text-xl md:text-2xl font-bold text-therapy-teal leading-snug" id="question-title">問題載入中...</h3>
+            </div>
+
+            <!-- Options Container -->
+            <div class="space-y-3 pt-2" id="options-container">
+                <!-- Dynamically inserted options -->
+            </div>
+        </div>
+
+        <!-- LOADING SCREEN -->
+        <div id="loading-screen" class="w-full text-center space-y-6 max-w-md hidden">
+            <div class="relative w-24 h-24 mx-auto">
+                <div class="absolute inset-0 rounded-full border-4 border-sand-200 border-t-brand-800 animate-spin"></div>
+                <div class="absolute inset-2 bg-white rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-feather-pointed text-brand-800 text-2xl animate-pulse"></i>
+                </div>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-lg font-bold text-therapy-teal" id="loading-title">正在解密心靈代碼...</h4>
+                <p class="text-xs text-therapy-slate animate-pulse" id="loading-subtitle">對齊大五人格對照量表...</p>
+            </div>
+        </div>
+
+        <!-- RESULTS DASHBOARD -->
+        <div id="result-screen" class="w-full bg-white rounded-3xl p-6 md:p-10 shadow-2xl border border-sand-200 border-opacity-60 space-y-8 hidden fade-in">
+            <!-- Result Header -->
+            <div class="text-center space-y-2 border-b border-sand-200 pb-6">
+                <div class="inline-block bg-brand-50 text-brand-800 text-xs px-3 py-1 rounded-full font-bold">
+                    心靈地圖鑑定結果
+                </div>
+                <h2 id="result-title" class="text-3xl md:text-4xl font-extrabold text-therapy-teal">探險家精神的精密導航員</h2>
+                <p id="result-subtitle" class="text-therapy-slate text-sm max-w-lg mx-auto">
+                    您散發著既自律又充滿好奇心的氣息，在穩定與創新、同理與原則間找到了難能可貴的黃金平衡。
+                </p>
+            </div>
+
+            <!-- Top Grid: Radar Chart + 5 Dimensions Scores -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Radar Chart Container -->
+                <div class="bg-sand-50 rounded-2xl p-4 md:p-6 border border-sand-200 border-opacity-40 flex items-center justify-center">
+                    <div class="w-full max-w-[320px] aspect-square relative">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 5 Core Personality Trait Progress Bars -->
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold text-therapy-teal uppercase tracking-wider border-b border-sand-200 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-simple"></i> 五大核心人格光譜 (Big Five)
+                    </h3>
+                    
+                    <div class="space-y-3" id="scores-list">
+                        <!-- Dynamic scores list will go here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Grid: Dual Matrix Analysis -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                <!-- Interpersonal Style Card -->
+                <div class="bg-brand-50 bg-opacity-30 border border-brand-100 rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center space-x-2 text-brand-900">
+                        <div class="w-8 h-8 bg-brand-100 rounded-lg flex items-center justify-center text-brand-800">
+                            <i class="fa-solid fa-user-group text-sm"></i>
+                        </div>
+                        <h4 class="font-bold text-therapy-teal">人際互動風格 (Q2 × Q6 交叉)</h4>
+                    </div>
+                    <h5 id="matrix-interpersonal-tag" class="text-lg font-bold text-brand-900 pt-1"></h5>
+                    <p id="matrix-interpersonal-desc" class="text-sm text-therapy-slate leading-relaxed"></p>
+                </div>
+
+                <!-- Execution Style Card -->
+                <div class="bg-yellow-50 bg-opacity-20 border border-yellow-100 rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center space-x-2 text-yellow-900">
+                        <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center text-yellow-800">
+                            <i class="fa-solid fa-briefcase text-sm"></i>
+                        </div>
+                        <h4 class="font-bold text-therapy-teal">做事與執行風格 (Q3 × Q7 交叉)</h4>
+                    </div>
+                    <h5 id="matrix-execution-tag" class="text-lg font-bold text-yellow-900 pt-1"></h5>
+                    <p id="matrix-execution-desc" class="text-sm text-therapy-slate leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Deep Analysis: Advice & Growth Opportunities -->
+            <div class="bg-sand-50 rounded-2xl p-6 border border-sand-200 border-opacity-60 space-y-4">
+                <h4 class="font-bold text-therapy-teal flex items-center gap-2 text-base">
+                    <i class="fa-solid fa-feather-pointed"></i> 心理治療師的深度手札
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                    <div class="space-y-2">
+                        <span class="font-bold text-brand-800 flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> 優勢亮點：</span>
+                        <p id="insight-strengths" class="text-therapy-slate leading-relaxed"></p>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="font-bold text-amber-800 flex items-center gap-1.5"><i class="fa-solid fa-compass"></i> 給你的成長備忘：</span>
+                        <p id="insight-blindspots" class="text-therapy-slate leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4 border-t border-sand-200">
+                <button onclick="retakeQuiz()" class="px-6 py-3 bg-sand-200 hover:bg-sand-300 text-therapy-charcoal font-medium rounded-xl transition flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left text-xs"></i> 重新測驗
+                </button>
+                <button onclick="shareResult()" class="px-6 py-3 bg-brand-800 hover:bg-brand-900 text-white font-medium rounded-xl transition flex items-center gap-2 shadow-md">
+                    <i class="fa-solid fa-share-nodes text-xs"></i> 複製診斷報告
+                </button>
+            </div>
+
+            <!-- ETHICAL HELPER MODULE (Warm Intervention) -->
+            <div class="bg-stone-50 border border-stone-200 rounded-2xl p-5 md:p-6 space-y-4 mt-8">
+                <div class="flex items-start space-x-3">
+                    <div class="text-brand-800 text-xl mt-0.5"><i class="fa-solid fa-dove"></i></div>
+                    <div class="space-y-3 w-full">
+                        <h4 class="font-bold text-therapy-teal text-sm md:text-base">🌱 心靈地圖的溫馨備忘錄</h4>
+                        
+                        <div class="text-xs text-therapy-slate space-y-3 leading-relaxed">
+                            <p>
+                                <strong>安心宣告（去標籤化與隱私保護）：</strong> 本測驗為大眾自我覺察與趣味探索設計，非臨床醫學診斷工具。所有作答均於瀏覽器端本地即時運算，我們絕不保存或傳輸您的任何隱私資料。
+                            </p>
+                            <p>
+                                <strong>治療師的樹洞時間：</strong> 特質沒有絕對的好壞，每一個靈魂都有其閃耀與疲累的時刻。如果您近期感到持續性的低落、過度緊繃焦慮、或覺得心裡的隨身行李有些沈重，請溫柔地提醒自己，您不需要獨自扛下所有風雨。
+                            </p>
+                        </div>
+
+                        <!-- Hotline buttons -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1.5">
+                            <a href="tel:1925" class="flex items-center justify-between bg-white hover:bg-brand-50 border border-sand-300 rounded-lg p-2.5 transition text-xs">
+                                <span class="font-bold text-therapy-teal"><i class="fa-solid fa-phone mr-1.5"></i> 安心專線 1925</span>
+                                <span class="text-[10px] text-therapy-slate bg-sand-200 px-1.5 py-0.5 rounded">24H 免付費</span>
+                            </a>
+                            <a href="tel:1995" class="flex items-center justify-between bg-white hover:bg-brand-50 border border-sand-300 rounded-lg p-2.5 transition text-xs">
+                                <span class="font-bold text-therapy-teal"><i class="fa-solid fa-phone mr-1.5"></i> 生命線 1995</span>
+                                <span class="text-[10px] text-therapy-slate bg-sand-200 px-1.5 py-0.5 rounded">撥打協談</span>
+                            </a>
+                            <a href="tel:1980" class="flex items-center justify-between bg-white hover:bg-brand-50 border border-sand-300 rounded-lg p-2.5 transition text-xs">
+                                <span class="font-bold text-therapy-teal"><i class="fa-solid fa-phone mr-1.5"></i> 張老師專線 1980</span>
+                                <span class="text-[10px] text-therapy-slate bg-sand-200 px-1.5 py-0.5 rounded">輔導熱線</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-6 border-t border-sand-200 border-opacity-50 text-[11px] text-therapy-slate max-w-5xl mx-auto px-4 mt-8">
+        © 2026 心靈地圖研究室 • 依據大五人格量表 (IPIP Neo-PI) 權重簡化建立 • 溫暖同行。
+    </footer>
+
+    <!-- JavaScript logic -->
+    <script>
+        
+        // 7 questions based on the Optimized Framework
+        const questions = [
+            {
+                id: 1,
+                tag: "社交能量 (Extraversion)",
+                title: "當你難得獲得了一整天完全空檔的時間，你通常會想怎麼度過？",
+                options: [
+                    { key: "A", text: "立刻約朋友聚餐、出遊，待在人群中讓我充滿電力。", val: 85 },
+                    { key: "B", text: "待在家裡看書、追劇、做手工藝，享受一個人的安靜時光。", val: 15 }
+                ]
+            },
+            {
+                id: 2,
+                tag: "人際同理 (Agreeableness - Empathy)",
+                title: "朋友在工作或生活上遇到了挫折，向你訴苦時，你的第一反應通常是？",
+                options: [
+                    { key: "A", text: "給予溫暖的擁抱，先同理他的委屈與感受，告訴他「我一直都在」。", val: "A" },
+                    { key: "B", text: "保持冷靜，幫他理性分析問題出在哪裡，並提出實用的解決建議。", val: "B" }
+                ]
+            },
+            {
+                id: 3,
+                tag: "計畫組織 (Conscientiousness - Time)",
+                title: "下週要交一個重要的報告或完成一項大工程，你通常會怎麼執行？",
+                options: [
+                    { key: "A", text: "提早規劃好每日進度，嚴格按部就班完成，不喜歡拖延。", val: "A" },
+                    { key: "B", text: "喜歡憑感覺和當下的靈感，通常在最後一刻（截止日前）爆發力最強。", val: "B" }
+                ]
+            },
+            {
+                id: 4,
+                tag: "經驗開放 (Openness)",
+                title: "走在路上時，看到一個從未見過的奇特招牌或神祕小巷，你會？",
+                options: [
+                    { key: "A", text: "產生強烈的好奇心，很想進去一探究竟，對新奇事物充滿興趣。", val: 90 },
+                    { key: "B", text: "看看就好，繼續走原本熟悉、安全且有把握的路線。", val: 20 }
+                ]
+            },
+            {
+                id: 5,
+                tag: "情緒調節 (Neuroticism)",
+                title: "當計畫好的出遊行程，突然因為天氣驟變或突發意外而被打亂時，你的內心反應是？",
+                options: [
+                    { key: "A", text: "感到非常焦慮、煩躁，甚至有些不知所措。", val: 80 },
+                    { key: "B", text: "覺得沒關係，計劃趕不上變化，很快就能調整心情接受。", val: 25 }
+                ]
+            },
+            {
+                id: 6,
+                tag: "人際衝突 (Agreeableness - Harmony)",
+                title: "在小組討論或家庭聚會中，如果大家的意見發生嚴重分歧，你通常扮演什麼角色？",
+                options: [
+                    { key: "A", text: "傾向配合大家的決定，盡量避免衝突，追求群體的和諧。", val: "A" },
+                    { key: "B", text: "堅持自己的觀點與原則，認為把對的事情說清楚比表面和諧更重要。", val: "B" }
+                ]
+            },
+            {
+                id: 7,
+                tag: "執行習慣 (Conscientiousness - Execution)",
+                title: "當你面對一個完全陌生、需要手動操作的複雜任務時（如安裝新軟體或組裝物件），你通常會？",
+                options: [
+                    { key: "A", text: "習慣先看完完整的步驟說明與步驟教學再開始。", val: "A" },
+                    { key: "B", text: "直接動手摸索，遇到卡關再去找答案。", val: "B" }
+                ]
+            }
+        ];
+
+        // Scoring matrices
+        const matrixInterpersonal = {
+            "AA": {
+                tag: "溫暖守護者 (Warm Guardian)",
+                desc: "您極度重視他人感受與團隊凝聚力。在群體中，您常常是最體貼的黏著劑，願意傾聽、擁抱並照護大家。但要小心，有時為了大局的和諧，您可能會過度壓抑或委屈自己，忘記設定健康的自我界線。"
+            },
+            "AB": {
+                tag: "溫柔捍衛者 (Gentle Defender)",
+                desc: "您的內心非常有原則與黑白底線，然而在表達時，您擁有一顆高度細膩的同理心。您擅長使用溫和、不會引起防禦的優雅語言去捍衛自己所相信的事物，是團隊中智慧與力量並蓄的代表。"
+            },
+            "BA": {
+                tag: "和諧協調者 (Harmonious Coordinator)",
+                desc: "本質上您有著極其冷靜的分析與思維，對事不對人。然而，由於深諳團體運作之道，為了維持行進效率或圓滿，您願意配合團體規則，展現高度體貼。這是極具高度社會智慧的彈性展現。"
+            },
+            "BB": {
+                tag: "理性開拓者 (Rational Trailblazer)",
+                desc: "絕對的求真、求是派。您認為真正的尊重與溝通是建立在透明、邏輯與真相之上，因此不在乎表面的迎合。您講求最高效率的解決，在混亂中是極為可靠、能一語中的、大膽開闢道路的燈塔。"
+            }
+        };
+
+        const matrixExecution = {
+            "AA": {
+                tag: "精密導航員 (Precision Navigator)",
+                desc: "自律與組織秩序的代名詞。您的生活宛如一個精心校準的儀錶板，每一步都要符合預先設計的軌跡與大綱。您極度討厭失控感，在需要高精度、高度負責的重任面前，您是無可替代的中流砥柱。"
+            },
+            "AB": {
+                tag: "動態調節者 (Dynamic Regulator)",
+                desc: "您深信計畫的重要性，然而您並不死板。在時間管理上您能做出周密的長遠佈局，但在執行時，您又保有隨時能與現實環境接軌的彈性彈跳能力。這是非常強大的現代敏捷生存特質。"
+            },
+            "BA": {
+                tag: "幕後奇才 (Latent Genius)",
+                desc: "日常中您顯得隨性、慵懶、且不受拘束，喜歡用最自然的狀態生活。然而一旦遇上真正重大或高挑戰性的任務時，您會展現出驚人的專注與謹慎，突然展現出規律精準的爆發力，令人刮目相看。"
+            },
+            "BB": {
+                tag: "自由藝術家 (Free Artist)",
+                desc: "靈魂深處對結構化與死板教條有著天然的抗拒。您不喜歡瑣碎的前期計畫，相信直覺、靈光乍現與冒險實踐。在絕境與最後一刻（DDL）中，您的靈感爆發力最強，具有絕佳的直覺解題能力。"
+            }
+        };
+
+
+        let currentQuestionIndex = 0;
+        let userAnswers = {};
+        let chartInstance = null;
+
+        function startQuiz() {
+            document.getElementById("welcome-screen").classList.add("hidden");
+            document.getElementById("question-screen").classList.remove("hidden");
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestionIndex];
+            
+            // Set tag and title
+            document.getElementById("question-tag").innerText = q.tag;
+            document.getElementById("question-title").innerText = q.title;
+            
+            // Set progress indicators
+            const progressPercent = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById("progress-bar").style.width = `${progressPercent}%`;
+            document.getElementById("progress-text").innerText = `問題 ${currentQuestionIndex + 1} / ${questions.length}`;
+
+            // Render Options
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+
+            q.options.forEach((opt, idx) => {
+                const button = document.createElement("button");
+                button.className = "option-card w-full p-4 md:p-5 bg-sand-50 hover:bg-brand-50 hover:bg-opacity-80 border border-sand-300 hover:border-brand-600 rounded-2xl text-left flex items-center justify-between transition-all duration-200 group text-sm md:text-base";
+                button.onclick = () => selectOption(opt.key, opt.val);
+                
+                button.innerHTML = `
+                    <div class="flex items-center space-x-3.5 pr-4">
+                        <span class="w-8 h-8 rounded-xl bg-sand-200 group-hover:bg-brand-100 group-hover:text-brand-800 transition flex items-center justify-center font-bold text-xs shrink-0">
+                            ${opt.key}
+                        </span>
+                        <span class="text-therapy-charcoal font-medium group-hover:text-brand-900 transition leading-relaxed">${opt.text}</span>
+                    </div>
+                    <i class="fa-solid fa-circle-chevron-right text-sand-300 group-hover:text-brand-600 transition text-lg shrink-0"></i>
+                `;
+                container.appendChild(button);
+            });
+        }
+
+        function selectOption(key, val) {
+            const q = questions[currentQuestionIndex];
+            userAnswers[q.id] = val;
+
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            } else {
+                runAnalysis();
+            }
+        }
+
+        function runAnalysis() {
+            document.getElementById("question-screen").classList.add("hidden");
+            document.getElementById("loading-screen").classList.remove("hidden");
+
+            const loadingSubtitles = [
+                "對齊大五人格對照量表...",
+                "正在剖析 Q2 與 Q6 交互人際行為風格...",
+                "正在進行 Q3 與 Q7 交叉辦事習慣分析...",
+                "映射情緒敏感度與環境韌性光譜...",
+                "建構專屬去標籤化溫柔診斷報告..."
+            ];
+
+            let step = 0;
+            const interval = setInterval(() => {
+                if (step < loadingSubtitles.length) {
+                    document.getElementById("loading-subtitle").innerText = loadingSubtitles[step];
+                    step++;
+                } else {
+                    clearInterval(interval);
+                    renderResults();
+                }
+            }, 600);
+        }
+
+
+        function renderResults() {
+            document.getElementById("loading-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.remove("hidden");
+
+            // Extract values
+            const eScore = userAnswers[1]; // Extraversion
+            const openScore = userAnswers[4]; // Openness
+            const sensitivityScore = userAnswers[5]; // Neuroticism (N)
+
+            const q2_ans = userAnswers[2];
+            const q6_ans = userAnswers[6];
+            const q3_ans = userAnswers[3];
+            const q7_ans = userAnswers[7];
+
+            // Calculations based on matrixes
+            // 1. Agreeableness Score (A)
+            let aScore = 50;
+            if (q2_ans === "A" && q6_ans === "A") aScore = 95;
+            else if (q2_ans === "A" && q6_ans === "B") aScore = 70;
+            else if (q2_ans === "B" && q6_ans === "A") aScore = 55;
+            else if (q2_ans === "B" && q6_ans === "B") aScore = 20;
+
+            // 2. Conscientiousness Score (C)
+            let cScore = 50;
+            if (q3_ans === "A" && q7_ans === "A") cScore = 95;
+            else if (q3_ans === "A" && q7_ans === "B") cScore = 70;
+            else if (q3_ans === "B" && q7_ans === "A") cScore = 50;
+            else if (q3_ans === "B" && q7_ans === "B") cScore = 15;
+
+            // Fetch the matrix text data
+            const keyInter = `${q2_ans}${q6_ans}`;
+            const keyExec = `${q3_ans}${q7_ans}`;
+            
+            const interData = matrixInterpersonal[keyInter];
+            const execData = matrixExecution[keyExec];
+
+            // Assign matrix info
+            document.getElementById("matrix-interpersonal-tag").innerText = interData.tag;
+            document.getElementById("matrix-interpersonal-desc").innerText = interData.desc;
+
+            document.getElementById("matrix-execution-tag").innerText = execData.tag;
+            document.getElementById("matrix-execution-desc").innerText = execData.desc;
+
+            // Compute composite title dynamically to prevent labeling
+            let modifier = "";
+            if (q2_ans === "A" && openScore > 50) {
+                modifier = "富同理心的溫柔探險家";
+            } else if (q2_ans === "A" && openScore <= 50) {
+                modifier = "深思熟慮的溫暖守護者";
+            } else if (q2_ans === "B" && openScore > 50) {
+                modifier = "睿智靈敏的獨立思想家";
+            } else {
+                modifier = "客觀務實的理性實踐者";
+            }
+
+            // Clean title combinations
+            const primaryTitle = execData.tag.split(" (")[0]; 
+            const finalTitle = `「${modifier}」${primaryTitle}`;
+            document.getElementById("result-title").innerText = finalTitle;
+
+            // Dynamic Subtitle description
+            let dynamicSub = "";
+            if (sensitivityScore > 50) {
+                dynamicSub = "在瞬息萬變的世界中，您對環境有著無與倫比的細緻察覺力。這使您的生命更加情感豐沛、深刻動人。";
+            } else {
+                dynamicSub = "在各種起伏動盪的情境中，您總能像一棵深根的橡樹，保持情緒的穩定，散發著令人心安的沉穩氣息。";
+            }
+            document.getElementById("result-subtitle").innerText = dynamicSub;
+
+            // Inside Handbook Highlights
+            let strengthText = "";
+            let growthText = "";
+
+            if (q3_ans === "A" && q2_ans === "A") {
+                strengthText = "具有非凡的利他主義精神。您的嚴謹往往用於關照他人與維繫秩序，能在最混亂中帶給群體強大的安全感與情感滋養。";
+                growthText = "別將『保護大家』變成肩頭沉重的義務。學會對不合理的期望溫柔地說『不』，並將這份秩序感和自律留一部分來好好滋養自己。";
+            } else if (q3_ans === "B" && q2_ans === "A") {
+                strengthText = "具有絕佳的同理心與應變彈性。比起條條框框，您更在乎人的情感。您不強加意志於他人，常給予他人寬廣而自在的陪伴空間。";
+                growthText = "有時因為在乎和諧和隨性，可能會導致在重大目標上延遲行動。試著把大夢想切割成好玩、極小的事，能幫助您無痛前行。";
+            } else if (q3_ans === "A" && q2_ans === "B") {
+                strengthText = "理智、高效且堅定。您極少被不必要的情感漣漪干擾，做事一言九鼎。在充滿雜音的環境中，您有著看穿本質的穿透力，能做出最優解。";
+                growthText = "高標準有時會帶給您和周圍人一定的緊繃感。試著在生活中尋找一些無意義、沒有目標的『刻意留白』，容忍生活中的小凌亂。";
+            } else {
+                strengthText = "真正的自由靈魂。您有著強大的抗壓與自我調節能力，黑白分明。您不受常規限制，最擅長在空白畫紙上開闢全新的思路。";
+                growthText = "在高度繁複的行政性或重複工作時容易感到枯燥。試著與高度嚴謹的人結伴同行，或導入有趣的數位工具，將繁雜事物趣味化。";
+            }
+
+            document.getElementById("insight-strengths").innerText = strengthText;
+            document.getElementById("insight-blindspots").innerText = growthText;
+
+            // Render Progress Bars for visual redundancy (for accessibility & precision)
+            const scoresList = document.getElementById("scores-list");
+            scoresList.innerHTML = "";
+
+            const dimensions = [
+                { name: "經驗開放性 (Openness)", score: openScore, icon: "fa-compass", color: "bg-teal-600", desc: "對新事物的好奇心、想像力與探索深度。" },
+                { name: "做事嚴謹性 (Conscientiousness)", score: cScore, icon: "fa-circle-check", color: "bg-amber-600", desc: "時間管理、責任感、規律與細節掌控度。" },
+                { name: "社交外向性 (Extraversion)", score: eScore, icon: "fa-comments", color: "bg-emerald-600", desc: "能量充能來源，群體連結 vs 獨處沉靜度。" },
+                { name: "人際友善性 (Agreeableness)", score: aScore, icon: "fa-handshake-angle", color: "bg-emerald-800", desc: "利他心與合作導向，同理心 vs 理性對立。" },
+                { name: "情緒敏感度 (Neuroticism)", score: sensitivityScore, icon: "fa-heart-pulse", color: "bg-rose-500", desc: "對環境壓力的情緒覺察深度與敏感反應度。" }
+            ];
+
+            dimensions.forEach(dim => {
+                const item = document.createElement("div");
+                item.className = "space-y-1.5";
+                item.innerHTML = `
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="font-bold text-therapy-teal flex items-center gap-1.5">
+                            <i class="fa-solid ${dim.icon} text-[11px] text-therapy-slate"></i> ${dim.name}
+                        </span>
+                        <span class="font-bold text-therapy-charcoal">${dim.score}%</span>
+                    </div>
+                    <div class="w-full bg-sand-200 h-2 rounded-full overflow-hidden relative group">
+                        <div class="h-full ${dim.color} transition-all duration-1000" style="width: ${dim.score}%"></div>
+                    </div>
+                    <p class="text-[10px] text-therapy-slate leading-normal pl-4">${dim.desc}</p>
+                `;
+                scoresList.appendChild(item);
+            });
+
+            // Initialize Radar Chart
+            // Note: Chart js scales are set nicely.
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['開放性 (O)', '嚴謹性 (C)', '外向性 (E)', '友善性 (A)', '情緒敏感 (N)'],
+                    datasets: [{
+                        label: '您的性格光譜分佈',
+                        data: [openScore, cScore, eScore, aScore, sensitivityScore],
+                        backgroundColor: 'rgba(22, 101, 52, 0.2)', // brand-800 with transparency
+                        borderColor: '#166534',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#14532d',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#14532d',
+                        pointRadius: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(99, 78, 58, 0.15)'
+                            },
+                            grid: {
+                                color: 'rgba(99, 78, 58, 0.15)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 11,
+                                    family: 'Noto Sans TC'
+                                },
+                                color: '#4a5568'
+                            },
+                            ticks: {
+                                display: false,
+                                maxTicksLimit: 5
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    }
+                }
+            });
+        }
+
+
+        function retakeQuiz() {
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById("welcome-screen").classList.remove("hidden");
+        }
+
+        function shareResult() {
+            // Generates a clinical styled summary text
+            const title = document.getElementById("result-title").innerText;
+            const interTag = document.getElementById("matrix-interpersonal-tag").innerText;
+            const execTag = document.getElementById("matrix-execution-tag").innerText;
+            
+            const summaryText = `【生命旅程的隨身行李 • 心理鑑定報告】\n-----------------------------\n我的靈魂核心：\n${title}\n\n- 人際風格：${interTag}\n- 辦事風格：${execTag}\n\n這是一個由專業心理治療師設計的大五人格矩陣測驗。你也快來測測看吧！`;
+            
+            // Clipboard copy via fallback command (guarantees performance inside sandboxes)
+            const el = document.createElement('textarea');
+            el.value = summaryText;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            // Visual feedback instead of intrusive alert()
+            const btn = document.querySelector('button[onclick="shareResult()"]');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-circle-check"></i> 已成功複製！`;
+            btn.classList.remove("bg-brand-800");
+            btn.classList.add("bg-emerald-600");
+            
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.classList.remove("bg-emerald-600");
+                btn.classList.add("bg-brand-800");
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
